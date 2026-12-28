@@ -139,6 +139,11 @@ footer{padding:30px 16px 50px;text-align:center;font-size:30px}
 #entpage .ent .vow{font-size:10px;letter-spacing:.04em;margin-bottom:6px}
 #entpage .ent p{font-size:clamp(9.5px,2.65vw,13px);line-height:2}
 #entpage .ent p.esc{font-weight:400}
+/* flowers on the main page */
+.mflw{position:fixed;bottom:0;height:100%;width:calc((100vw - 500px)/2);object-fit:contain;pointer-events:none;z-index:0}
+.mflw.l{left:0;object-position:left bottom}.mflw.r{right:0;object-position:right bottom}
+#main>.col,#main>section,#main>div,#main>footer{position:relative;z-index:1}
+@media (max-width:900px){.mflw{width:34vw;height:auto;opacity:.5}}
 </style></head>
 <body>
 <div id="intro">
@@ -152,6 +157,8 @@ footer{padding:30px 16px 50px;text-align:center;font-size:30px}
 </div>
 
 <div id="main">
+  <img class="mflw l" alt="" src="images/flowers-left.webp">
+  <img class="mflw r" alt="" src="images/flowers-right.webp">
   <div class="col">
     <div class="carousel" id="car">
       <div class="track" id="track"></div>
