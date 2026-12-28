@@ -139,14 +139,15 @@ footer{padding:30px 16px 50px;text-align:center;font-size:30px}
 #entpage .ent .vow{font-size:10px;letter-spacing:.04em;margin-bottom:6px}
 #entpage .ent p{font-size:clamp(9.5px,2.65vw,13px);line-height:2}
 #entpage .ent p.esc{font-weight:400}
+.place iframe[hidden]{display:none}
 </style></head>
 <body>
 <div id="intro">
   <img class="flw l" alt="" src="images/flowers-left.webp">
   <img class="flw r" alt="" src="images/flowers-right.webp">
   <div class="comp">
-    <img class="card ticket" alt="Boarding pass for our wedding" src="images/ticket.jpg">
-    <img class="card passport" alt="Wedding passport, John Daryl &amp; Jersey, January 24, 2027" src="images/passport.jpg">
+    <img class="card ticket" alt="Boarding pass for our wedding" src="images/ticket.png">
+    <img class="card passport" alt="Wedding passport, John Daryl &amp; Jersey, January 24, 2027" src="images/passport.png">
   </div>
   <div class="hint">Tap the passport to open</div>
 </div>
@@ -240,9 +241,14 @@ tick();setInterval(tick,1000);
 // gallery + video
 var v=document.getElementById("video");
 if(VIDEO){var vi=document.createElement("video");vi.controls=true;vi.playsInline=true;vi.onerror=function(){v.innerHTML="";v.appendChild(el("div","ph","Video coming soon"))};vi.src=VIDEO;v.appendChild(vi)}else v.appendChild(el("div","ph","Video coming soon"));
-// live map (the Claude preview can't show outside pages, so it only gets the button)
+// map appears only after tapping the button (the Claude preview can't show outside pages, so there it stays a link)
 if(!/claude/.test(location.hostname)){[["churchmap","Church location","!4v1798353758073!6m8!1m7!1sSSr_FLV4j4f_wu3gH4dzZQ!2m2!1d15.97026055889392!2d120.4264379816925!3f190.43!4f0!5f0.42518105702959824"],
-["venuemap","Reception location","!1m17!1m12!1m3!1d575.8114753136168!2d120.44108272291587!3d15.962064487460351!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e1!3m2!1sen!2sph!4v1798353837307!5m2!1sen!2sph"]].forEach(function(m){var f=document.createElement("iframe");f.title=m[1];f.loading="lazy";f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;f.src="https://www.google.com/maps/embed?pb="+m[2];document.getElementById(m[0]).appendChild(f)})}
+["venuemap","Reception location","!1m17!1m12!1m3!1d575.8114753136168!2d120.44108272291587!3d15.962064487460351!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e1!3m2!1sen!2sph!4v1798353837307!5m2!1sen!2sph"]].forEach(function(m){var box=document.getElementById(m[0]),btn=box.nextElementSibling,f,word=m[0]==="churchmap"?"church":"venue";
+btn.textContent="Show "+word+" map";btn.setAttribute("role","button");
+btn.onclick=function(e){e.preventDefault();
+  if(!f){f=document.createElement("iframe");f.title=m[1];f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;f.src="https://www.google.com/maps/embed?pb="+m[2];box.appendChild(f)}
+  else f.hidden=!f.hidden;
+  btn.textContent=(f.hidden?"Show ":"Hide ")+word+" map"}})}
 var ep=document.getElementById("entpage");
 document.getElementById("entopen").onclick=function(){ep.classList.add("open");ep.querySelector(".entwrap").scrollTop=0};
 document.getElementById("entback").onclick=function(){ep.classList.remove("open")};
